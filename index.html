@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -11,9 +11,10 @@
       height: 100%;
       font-family: Arial, sans-serif;
       background: #000;
+      color: #fff;
     }
 
-    /* Tela de carregamento */
+    /* Loading */
     #loading {
       position: fixed;
       width: 100%;
@@ -25,19 +26,14 @@
       flex-direction: column;
       z-index: 9999;
     }
-
     #loading h1 {
       color: #39ff14;
-      font-size: 2em;
-      margin-bottom: 20px;
       animation: neon 1.5s ease-in-out infinite alternate;
     }
-
     @keyframes neon {
-      from { text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14; }
-      to { text-shadow: 0 0 20px #39ff14, 0 0 30px #39ff14, 0 0 40px #39ff14; }
+      from { text-shadow: 0 0 5px #39ff14; }
+      to { text-shadow: 0 0 30px #39ff14; }
     }
-
     .spinner {
       border: 5px solid #333;
       border-top: 5px solid #39ff14;
@@ -46,11 +42,7 @@
       height: 50px;
       animation: spin 1s linear infinite;
     }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
 
     /* Conteúdo principal */
     #content {
@@ -60,34 +52,34 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 15px;
     }
-
     .box {
-      background: white;
+      background: #0b0b0b;
       padding: 20px 30px;
       border-radius: 10px;
       text-align: center;
       margin-bottom: 10px;
+      border: 1px solid rgba(57,255,20,0.12);
     }
 
     h1 {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
       color: #39ff14;
-      margin-bottom: 20px;
-      font-weight: bold;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:center;
     }
-
+    h2 { color: #fff; margin: 8px 0; }
     input {
       padding: 10px;
       margin: 10px 0;
-      width: 200px;
+      width: 220px;
       border-radius: 5px;
-      border: 1px solid #ccc;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
     }
-
     button {
       padding: 10px 20px;
       border: none;
@@ -96,11 +88,7 @@
       color: white;
       cursor: pointer;
     }
-
-    button:hover {
-      background: #45a049;
-    }
-
+    button:hover { background: #45a049; }
     .small-text {
       font-size: 12px;
       color: #ffffff;
@@ -108,32 +96,23 @@
       margin-bottom: 10px;
     }
 
-    .small-text a {
-      color: #39ff14;
-      text-decoration: none;
-    }
-
     .social-buttons {
-      display: flex;
-      gap: 15px;
-      justify-content: center;
-      margin-top: 5px;
+      display:flex;
+      gap:15px;
+      justify-content:center;
+      margin-top:5px;
     }
-
     .social-buttons img {
-      width: 30px;
-      height: 30px;
-      cursor: pointer;
-      transition: transform 0.2s;
+      width:30px;
+      height:30px;
+      cursor:pointer;
+      transition: transform .2s;
     }
-
-    .social-buttons img:hover {
-      transform: scale(1.2);
-    }
-
+    .social-buttons img:hover { transform: scale(1.2); }
   </style>
 </head>
 <body>
+
   <!-- Tela de carregamento -->
   <div id="loading">
     <h1>Carregando...</h1>
@@ -145,16 +124,20 @@
     <div class="box">
       <h1>
         <img src="https://i.imgur.com/eMIXiU6.png" alt="Logo" style="width:40px; height:40px;">
-        método scam
+        metodo free
       </h1>
+
+      <!-- Etapa fake -->
+      <p style="color:#39ff14; font-weight:bold; margin-bottom:10px;">Etapa 1: Preparando o método...</p>
+
       <h2>Digite a senha</h2>
       <input type="password" id="senha" placeholder="Senha">
       <br>
-      <button onclick="verificarSenha()">Entrar</button>
+      <button id="entrarBtn">Acessar</button>
     </div>
 
     <div class="small-text">
-      TikTok: <a href="https://www.tiktok.com/@plex.sg.ttk" target="_blank">https://www.tiktok.com/@plex.sg.ttk</a>
+      TikTok: <a href="https://www.tiktok.com/@plex.sg.ttk" target="_blank" style="color:#39ff14">https://www.tiktok.com/@plex.sg.ttk</a>
     </div>
 
     <div class="social-buttons">
@@ -164,25 +147,26 @@
   </div>
 
   <script>
-    // Simula carregamento
+    const targetLink = "https://www.roblox.com/share?code=f3bc4b06e8bd4a41bf6aafdf79b349b6&type=Server";
+
+    // Mostra loading por 2 segundos
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('loading').style.display = 'none';
         document.getElementById('content').style.display = 'flex';
-      }, 2000); // 2 segundos de carregamento
+      }, 2000);
     });
 
-    function verificarSenha() {
-      const senha = document.getElementById("senha").value;
+    // Verifica senha e redireciona
+    document.getElementById('entrarBtn').addEventListener('click', () => {
+      const senha = document.getElementById('senha').value;
       const senhaCorreta = "metodo155";
-      const link = "https://www.roblox.com/share?code=f3bc4b06e8bd4a41bf6aafdf79b349b6&type=Server"; 
-
       if (senha === senhaCorreta) {
-        window.location.href = link;
+        window.location.href = targetLink;
       } else {
         alert("Senha incorreta!");
       }
-    }
+    });
   </script>
 </body>
 </html>
